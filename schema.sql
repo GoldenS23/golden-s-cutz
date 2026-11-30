@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'customer', display_name TEXT, avatar_url TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS barbers (user_id TEXT PRIMARY KEY REFERENCES users(id), shop_name TEXT, phone TEXT, bio TEXT, location TEXT, lat REAL, lng REAL, services TEXT NOT NULL DEFAULT '[]', photos TEXT NOT NULL DEFAULT '[]', videos TEXT NOT NULL DEFAULT '[]');
+CREATE TABLE IF NOT EXISTS appointments (id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, barber_id TEXT NOT NULL, service TEXT NOT NULL, date TEXT NOT NULL, time TEXT NOT NULL, customer_name TEXT, phone TEXT, address TEXT, pin TEXT, note TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id));
